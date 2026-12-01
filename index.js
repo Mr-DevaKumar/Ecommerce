@@ -78,4 +78,11 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = Number(process.env.PORT || 5000);
-app.listen(PORT, () => console.log(`✅ API running on http://localhost:${PORT}`));
+
+// ✅ Only start the local server if NOT running on Vercel
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => console.log(`✅ API running on http://localhost:${PORT}`));
+}
+
+// ✅ Export the app so Vercel can use it as a serverless function
+export default app;
